@@ -1,12 +1,11 @@
 from itertools import count
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2017, 3, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     data = int(input_data[0])
     x = y = dx = 0
     dy = -1
@@ -23,7 +22,7 @@ def part_one(input_data: List[str]):
 def sum_spiral():
     a, i, j = {(0, 0): 1}, 0, 0
     for s in count(1, 2):
-        for (ds, di, dj) in [(0, 1, 0), (0, 0, -1), (1, -1, 0), (1, 0, 1)]:
+        for ds, di, dj in [(0, 1, 0), (0, 0, -1), (1, -1, 0), (1, 0, 1)]:
             for _ in range(s + ds):
                 i += di
                 j += dj
@@ -32,7 +31,7 @@ def sum_spiral():
 
 
 @solution_timer(2017, 3, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     data = int(input_data[0])
     for x in sum_spiral():
         if x > data:

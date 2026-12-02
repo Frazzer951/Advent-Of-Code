@@ -1,12 +1,10 @@
-from typing import List
-
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2021, 3, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     bit_counts = [[0, 0] for i in range(len(input_data[0]))]
 
     for line in input_data:
@@ -21,7 +19,7 @@ def part_one(input_data: List[str]):
     return gamma * epsilon
 
 
-def filter_bits(bits: List[str], oxygen: bool):
+def filter_bits(bits: list[str], oxygen: bool):
     i = 0
     while len(bits) > 1:
         counts = [0, 0]
@@ -48,7 +46,7 @@ def filter_bits(bits: List[str], oxygen: bool):
 
 
 @solution_timer(2021, 3, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     oxygen_bits = filter_bits(input_data.copy(), True)
     c02_bits = filter_bits(input_data.copy(), False)
     oxygen = int(oxygen_bits, 2)

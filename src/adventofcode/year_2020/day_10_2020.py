@@ -1,11 +1,9 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2020, 10, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     adapters = [int(x) for x in input_data]
     adapters.sort()
 
@@ -26,7 +24,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2020, 10, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     adapters = [int(x) for x in input_data]
     adapters.append(max(adapters) + 3)
     adapters.sort()

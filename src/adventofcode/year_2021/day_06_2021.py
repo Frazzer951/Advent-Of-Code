@@ -1,11 +1,9 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2021, 6, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     fish = [int(x) for x in input_data[0].split(",")]
 
     for _ in range(80):
@@ -22,7 +20,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 6, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     fish_ages = [int(x) for x in input_data[0].split(",")]
 
     fish_by_age = [0] * 9

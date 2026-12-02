@@ -1,6 +1,4 @@
 from dataclasses import dataclass
-from typing import Dict
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -22,8 +20,8 @@ class Sue:
 
 
 @solution_timer(2015, 16, 1)
-def part_one(input_data: List[str]):
-    sues: Dict[int, Dict[str, int]] = {}
+def part_one(input_data: list[str]):
+    sues: dict[int, dict[str, int]] = {}
     for line in input_data:
         split = line.split()
         number = int(split[1][:-1])
@@ -69,8 +67,8 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 16, 2)
-def part_two(input_data: List[str]):
-    sues: Dict[int, Dict[str, int]] = {}
+def part_two(input_data: list[str]):
+    sues: dict[int, dict[str, int]] = {}
     for line in input_data:
         split = line.split()
         # print(split)

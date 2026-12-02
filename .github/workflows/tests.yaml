@@ -10,23 +10,20 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-        python-version: ["3.8", "3.9", "3.10"]
-      fail-fast: false
-
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Setup Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          python-version: "3.13"
       - name: Install
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .
-          pip install tox tox-gh-actions
-      - name: Run tox on ${{ matrix.os }} with Python version ${{ matrix.python-version }}
-        run: tox
+        run: uv sync --locked
+      - name: Ruff lint
+        run: uv run --no-sync ruff check --output-format=github .
+      - name: Ruff format
+        run: uv run --no-sync ruff format --check .
+      - name: ty
+        run: uv run --no-sync ty check --output-format=github
+      - name: Pytest
+        run: uv run --no-sync pytest --cov

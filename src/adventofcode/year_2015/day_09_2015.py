@@ -1,13 +1,12 @@
 import math
-from itertools import permutations
-from typing import List
+from itertools import pairwise, permutations
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2015, 9, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     path = {}
     locations = []
     for line in input_data:
@@ -25,14 +24,14 @@ def part_one(input_data: List[str]):
     shortest = math.inf
     for perm in permutations(locations):
         permDist = 0
-        for c1, c2 in zip(perm[:-1], perm[1:]):
+        for c1, c2 in pairwise(perm):
             permDist += path[c1 + c2]
         shortest = min(shortest, permDist)
     return shortest
 
 
 @solution_timer(2015, 9, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     path = {}
     locations = []
     for line in input_data:
@@ -50,7 +49,7 @@ def part_two(input_data: List[str]):
     longest = -math.inf
     for perm in permutations(locations):
         permDist = 0
-        for c1, c2 in zip(perm[:-1], perm[1:]):
+        for c1, c2 in pairwise(perm):
             permDist += path[c1 + c2]
         longest = max(longest, permDist)
     return longest

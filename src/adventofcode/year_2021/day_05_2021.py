@@ -1,12 +1,10 @@
 from fractions import Fraction
-from typing import List
-from typing import Tuple
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def print_board(board: List[List[int]]):
+def print_board(board: list[list[int]]):
     for row in board:
         print("".join("." if x == 0 else str(x) for x in row))
 
@@ -20,7 +18,7 @@ def get_slope(x1: int, y1: int, x2: int, y2: int):
     return (x, y)
 
 
-def fill_line(line: Tuple[Tuple[int, int], Tuple[int, int]], board: List[List[int]]):
+def fill_line(line: tuple[tuple[int, int], tuple[int, int]], board: list[list[int]]):
     x1, y1 = line[0]
     x2, y2 = line[1]
     slope = get_slope(x1, y1, x2, y2)
@@ -44,7 +42,7 @@ def fill_line(line: Tuple[Tuple[int, int], Tuple[int, int]], board: List[List[in
             y1 += slope[1] * y_dir
 
 
-def map_lines(lines: List[Tuple[Tuple[int, int], Tuple[int, int]]]):
+def map_lines(lines: list[tuple[tuple[int, int], tuple[int, int]]]):
     maxX = max(max(x, x2) for (x, y), (x2, y2) in lines)
     maxY = max(max(y, y2) for (x, y), (x2, y2) in lines)
 
@@ -57,8 +55,8 @@ def map_lines(lines: List[Tuple[Tuple[int, int], Tuple[int, int]]]):
 
 
 @solution_timer(2021, 5, 1)
-def part_one(input_data: List[str]):
-    lines: List[Tuple[Tuple[int, int], Tuple[int, int]]] = []
+def part_one(input_data: list[str]):
+    lines: list[tuple[tuple[int, int], tuple[int, int]]] = []
     for line in input_data:
         p1, p2 = line.split(" -> ")
         x1, y1 = p1.split(",")
@@ -78,8 +76,8 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 5, 2)
-def part_two(input_data: List[str]):
-    lines: List[Tuple[Tuple[int, int], Tuple[int, int]]] = []
+def part_two(input_data: list[str]):
+    lines: list[tuple[tuple[int, int], tuple[int, int]]] = []
     for line in input_data:
         p1, p2 = line.split(" -> ")
         x1, y1 = p1.split(",")

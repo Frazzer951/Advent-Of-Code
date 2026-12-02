@@ -1,14 +1,13 @@
 from collections import Counter
-from typing import Dict
-from typing import List
+
+from more_itertools import windowed
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
-from more_itertools import windowed
 
 
 @solution_timer(2021, 14, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     polymer = input_data[0]
     input_data = input_data[2:]
     insertions = {}
@@ -28,7 +27,7 @@ def part_one(input_data: List[str]):
     return mostCom[1] - leastCom[1]
 
 
-def insert_elements_smart(pair_count: Dict[str, int], element_count: Dict[str, int], rules: Dict[str, str]):
+def insert_elements_smart(pair_count: dict[str, int], element_count: dict[str, int], rules: dict[str, str]):
     new_pair_count = pair_count.copy()
     for key in pair_count:
         pair = list(key)
@@ -41,7 +40,7 @@ def insert_elements_smart(pair_count: Dict[str, int], element_count: Dict[str, i
 
 
 @solution_timer(2021, 14, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     polymer: str = input_data[0]
     input_data = input_data[2:]
     insertions = {}
@@ -53,7 +52,7 @@ def part_two(input_data: List[str]):
     pair_count = Counter(dict.fromkeys(insertions.keys(), 0))
     for pair in windowed(polymer, 2):
         pair_count["".join(pair)] += 1  # type: ignore
-    for i in range(40):
+    for _i in range(40):
         pair_count, element_count = insert_elements_smart(pair_count, element_count, insertions)
     return max(element_count.values()) - min(element_count.values())
 

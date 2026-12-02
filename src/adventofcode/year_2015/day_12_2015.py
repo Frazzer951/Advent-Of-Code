@@ -1,5 +1,4 @@
 import json
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -18,13 +17,13 @@ def sum_of_nums(item, skipRed=False):
 
 
 @solution_timer(2015, 12, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     input_data = json.loads(input_data[0])
     return sum_of_nums(input_data)
 
 
 @solution_timer(2015, 12, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     input_data = json.loads(input_data[0])
     return sum_of_nums(input_data, True)
 

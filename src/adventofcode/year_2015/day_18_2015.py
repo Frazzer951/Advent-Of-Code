@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -30,7 +28,7 @@ def nextStep(board):
 
 
 def iterateBoard(board, iterations):
-    for i in range(iterations):
+    for _i in range(iterations):
         board = nextStep(board)
     return board
 
@@ -56,22 +54,22 @@ def iterateBoard2(board, iterations):
     board[0][-1] = "#"
     board[-1][0] = "#"
     board[-1][-1] = "#"
-    for i in range(iterations):
+    for _i in range(iterations):
         board = nextStep2(board)
     return board
 
 
 @solution_timer(2015, 18, 1)
-def part_one(input_data: List[str]):
-    input_data = [list(line) for line in input_data]
-    p1 = iterateBoard(input_data, 100)
+def part_one(input_data: list[str]):
+    board = [list(line) for line in input_data]
+    p1 = iterateBoard(board, 100)
     return sum(lst.count("#") for lst in p1)
 
 
 @solution_timer(2015, 18, 2)
-def part_two(input_data: List[str]):
-    input_data = [list(line) for line in input_data]
-    p2 = iterateBoard2(input_data, 100)
+def part_two(input_data: list[str]):
+    board = [list(line) for line in input_data]
+    p2 = iterateBoard2(board, 100)
     return sum(lst.count("#") for lst in p2)
 
 

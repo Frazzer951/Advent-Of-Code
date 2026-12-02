@@ -1,12 +1,9 @@
-from typing import List
-from typing import Set
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2020, 6, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     running_sum = 0
     cur_group = ""
     for line in input_data:
@@ -20,9 +17,9 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2020, 6, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     running_sum = 0
-    cur_group: Set[str] = set()
+    cur_group: set[str] = set()
     new = True
     for line in input_data:
         if line == "":

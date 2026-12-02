@@ -1,11 +1,10 @@
 import ast
 import os
-from typing import List
 
 from adventofcode.config import ROOT_DIR
 
 
-def get_full_year_paths() -> List[str]:
+def get_full_year_paths() -> list[str]:
     """
     Retrieves all directories in the ROOT_DIR that start with 'year_'
     """
@@ -13,7 +12,7 @@ def get_full_year_paths() -> List[str]:
     return sorted(paths)
 
 
-def get_full_day_paths(year_path: str) -> List[str]:
+def get_full_day_paths(year_path: str) -> list[str]:
     """
     Retrieves all files in the ROOT_DIR/year_{year} directory that start with 'day_'
     """
@@ -67,6 +66,6 @@ def get_full_module_from_day_file(day_file: str) -> str:
     """
     day_file = os.path.normpath(day_file)
     segments = day_file.split(os.sep)
-    segments = ["adventofcode"] + segments[-2:]
+    segments = ["adventofcode", *segments[-2:]]
     module = ".".join(segments).replace(".py", "")
     return module

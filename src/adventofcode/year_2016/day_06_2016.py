@@ -1,13 +1,12 @@
 import typing
 from collections import Counter
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 def decodeMessage(input_data, part2=False):
-    counters: List[typing.Counter[str]] = [Counter() for _ in range(len(input_data[0]))]
+    counters: list[typing.Counter[str]] = [Counter() for _ in range(len(input_data[0]))]
     for row in input_data:
         for i, char in enumerate(row):
             counters[i][char] += 1
@@ -19,12 +18,12 @@ def decodeMessage(input_data, part2=False):
 
 
 @solution_timer(2016, 6, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     return decodeMessage(input_data)
 
 
 @solution_timer(2016, 6, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     return decodeMessage(input_data, True)
 
 

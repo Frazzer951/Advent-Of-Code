@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -40,11 +38,11 @@ class Wire:
         self.inputs = [signals[i] if i in signals else i for i in self.inputs]
 
     def isComplete(self):
-        return all([isinstance(i, int) for i in self.inputs])
+        return all(isinstance(i, int) for i in self.inputs)
 
 
 @solution_timer(2015, 7, 1)
-def part_one(input_data: List[str], all_signals: bool = False):
+def part_one(input_data: list[str], all_signals: bool = False):
     wires = [Wire(line) for line in input_data]
 
     signals = {}
@@ -64,7 +62,7 @@ def part_one(input_data: List[str], all_signals: bool = False):
 
 
 @solution_timer(2015, 7, 2)
-def part_two(input_data: List[str], all_signals: bool = False):
+def part_two(input_data: list[str], all_signals: bool = False):
     wires = [Wire(line) for line in input_data]
     wires = [wire for wire in wires if wire.output != "b"]
 

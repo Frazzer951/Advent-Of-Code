@@ -1,5 +1,4 @@
 from collections import defaultdict
-from typing import List
 
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
@@ -7,7 +6,7 @@ from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2016, 10, 1)
-def part_one(input_data: List[str], c1: int = 61, c2: int = 17):
+def part_one(input_data: list[str], c1: int = 61, c2: int = 17):
     bots = defaultdict(list)
     outputs = defaultdict(int)
     instructions = input_data
@@ -41,7 +40,7 @@ def part_one(input_data: List[str], c1: int = 61, c2: int = 17):
 
 
 @solution_timer(2016, 10, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     bots = defaultdict(list)
     outputs = defaultdict(int)
     instructions = input_data

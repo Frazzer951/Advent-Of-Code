@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -17,15 +16,15 @@ class Fold:
     index: int
 
 
-def print_grid(points: List[Point]):
+def print_grid(points: list[Point]):
     max_x = max(point.x for point in points)
     max_y = max(point.y for point in points)
     print("-" * max_x)
-    print("\n".join("".join("\u25A0" if Point(x, y) in points else " " for x in range(max_x + 1)) for y in range(max_y + 1)))
+    print("\n".join("".join("\u25a0" if Point(x, y) in points else " " for x in range(max_x + 1)) for y in range(max_y + 1)))
     print("-" * max_x)
 
 
-def fold_grid(points: List[Point], fold: Fold):
+def fold_grid(points: list[Point], fold: Fold):
     for i, point in enumerate(points):
         if fold.axis == "x" and point.x > fold.index:
             points[i] = Point(x=2 * fold.index - point.x, y=point.y)
@@ -35,9 +34,9 @@ def fold_grid(points: List[Point], fold: Fold):
 
 
 @solution_timer(2021, 13, 1)
-def part_one(input_data: List[str]):
-    points: List[Point] = []
-    folds: List[Fold] = []
+def part_one(input_data: list[str]):
+    points: list[Point] = []
+    folds: list[Fold] = []
     for line in input_data:
         if line == "":
             continue
@@ -58,9 +57,9 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 13, 2)
-def part_two(input_data: List[str]):
-    points: List[Point] = []
-    folds: List[Fold] = []
+def part_two(input_data: list[str]):
+    points: list[Point] = []
+    folds: list[Fold] = []
     for line in input_data:
         if line == "":
             continue

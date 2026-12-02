@@ -1,7 +1,5 @@
-from dataclasses import dataclass
-from dataclasses import field
+from dataclasses import dataclass, field
 from typing import Any
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -32,7 +30,7 @@ class Packet:
     type_id: int
     data: str
     value: int = -1
-    subPackets: List[Any] = field(default_factory=list)
+    subPackets: list[Any] = field(default_factory=list)
 
     def get_version_sum(self):
         version_sum = self.version
@@ -121,14 +119,14 @@ def parse_bin(bin_str: str):
 
 
 @solution_timer(2021, 16, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     bin_str = hex_to_bin(input_data[0])
     p = parse_bin(bin_str)
     return p.get_version_sum()
 
 
 @solution_timer(2021, 16, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     bin_str = hex_to_bin(input_data[0])
     p = parse_bin(bin_str)
     return p.value

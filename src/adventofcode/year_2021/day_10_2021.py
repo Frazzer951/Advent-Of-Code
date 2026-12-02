@@ -1,6 +1,4 @@
 from collections import deque
-from typing import Deque
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -9,7 +7,7 @@ from adventofcode.util.input_helpers import get_input_for_day
 def is_valid_chunk(chunk: str):
     openChar = ["(", "[", "{", "<"]
     closeChar = [")", "]", "}", ">"]
-    nextCloseChar: Deque[str] = deque()
+    nextCloseChar: deque[str] = deque()
     for i in range(len(chunk)):
         if chunk[i] in openChar:
             nextCloseChar.append(closeChar[openChar.index(chunk[i])])
@@ -22,7 +20,7 @@ def is_valid_chunk(chunk: str):
 
 
 @solution_timer(2021, 10, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     scores = {")": 3, "]": 57, "}": 1197, ">": 25137}
     score = 0
     for line in input_data:
@@ -42,7 +40,7 @@ def get_score(missing_data: str):
 
 
 @solution_timer(2021, 10, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     input_data = [line for line in input_data if isinstance(is_valid_chunk(line), str)]
     scores = []
     for line in input_data:

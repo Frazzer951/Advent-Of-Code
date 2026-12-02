@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -20,10 +18,10 @@ def numReplacements(replacements, molecule):
 
 
 @solution_timer(2015, 19, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     molecule = input_data[-1].strip()
     input_data = input_data[:-2]
-    replacements = dict()
+    replacements = {}
     for line in input_data:
         replace = line.split(" => ")
         if replace[0] not in replacements:
@@ -34,10 +32,10 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 19, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     molecule = input_data[-1].strip()
     input_data = input_data[:-2]
-    replacements = dict()
+    replacements = {}
     for line in input_data:
         replace = line.split(" => ")
         if replace[0] not in replacements:

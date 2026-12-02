@@ -3,12 +3,14 @@ from types import ModuleType
 from adventofcode import config
 from adventofcode.util.console import console
 from adventofcode.util.input_helpers import get_input_for_day
-from adventofcode.util.module_helpers import clean_day
-from adventofcode.util.module_helpers import clean_year
-from adventofcode.util.module_helpers import get_full_day_paths
-from adventofcode.util.module_helpers import get_full_module_from_day_file
-from adventofcode.util.module_helpers import get_full_year_paths
-from adventofcode.util.module_helpers import year_dir_from_path
+from adventofcode.util.module_helpers import (
+    clean_day,
+    clean_year,
+    get_full_day_paths,
+    get_full_module_from_day_file,
+    get_full_year_paths,
+    year_dir_from_path,
+)
 
 
 def run_all() -> None:
@@ -44,12 +46,12 @@ def _run_day(module: ModuleType, year: int, day: int):
     """
     data = get_input_for_day(year, day)
     try:
-        getattr(module, "part_one")(data)
+        module.part_one(data)
     except AttributeError:
         pass
 
     try:
-        getattr(module, "part_two")(data)
+        module.part_two(data)
     except AttributeError:
         pass
 

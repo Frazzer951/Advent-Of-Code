@@ -1,17 +1,16 @@
 import hashlib
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2016, 5, 1)
-def part_one(input_data: List[str]):
-    input_data = input_data[0]
+def part_one(input_data: list[str]):
+    door_id = input_data[0]
     counter = 0
     code = ""
     while len(code) < 8:
-        result = hashlib.md5(input_data.encode() + str(counter).encode())
+        result = hashlib.md5(door_id.encode() + str(counter).encode())
         if result.hexdigest()[:5] == "00000":
             code += result.hexdigest()[5]
             # print(code)
@@ -20,12 +19,12 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2016, 5, 2)
-def part_two(input_data: List[str]):
-    input_data = input_data[0]
+def part_two(input_data: list[str]):
+    door_id = input_data[0]
     counter = 0
     code = ["_"] * 8
     while "_" in code:
-        result = hashlib.md5(input_data.encode() + str(counter).encode())
+        result = hashlib.md5(door_id.encode() + str(counter).encode())
         if result.hexdigest()[:5] == "00000":
             pos = result.hexdigest()[5]
             if pos in "01234567" and code[int(pos)] == "_":

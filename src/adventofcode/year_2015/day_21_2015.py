@@ -1,6 +1,5 @@
 import math
 from dataclasses import dataclass
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -88,14 +87,14 @@ def CoinsNeeded(bossStats):
 
 
 @solution_timer(2015, 21, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     boss = stats(109, 8, 2)
     coins = CoinsNeeded(boss)
     return coins[0]
 
 
 @solution_timer(2015, 21, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     boss = stats(109, 8, 2)
     coins = CoinsNeeded(boss)
     return coins[1]

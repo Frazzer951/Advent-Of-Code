@@ -1,4 +1,5 @@
 import pytest
+
 from adventofcode.year_2015.day_07_2015 import part_one
 
 

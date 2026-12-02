@@ -1,6 +1,7 @@
 import os
 
-import requests  # noqa
+import requests
+
 from adventofcode.config import ROOT_DIR
 
 
@@ -18,7 +19,7 @@ def _download_input(year: int, day: int, session: str) -> bytes:
     url = f"https://adventofcode.com/{year}/day/{day}/input"
     resp = requests.get(url, cookies=cookies)
     resp.raise_for_status()
-    return resp.content  # type: ignore
+    return resp.content
 
 
 def _save_input(data: bytes, year: int, day: int) -> None:

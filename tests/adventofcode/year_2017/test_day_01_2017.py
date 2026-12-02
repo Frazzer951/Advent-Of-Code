@@ -1,6 +1,6 @@
 import pytest
-from adventofcode.year_2017.day_01_2017 import part_one
-from adventofcode.year_2017.day_01_2017 import part_two
+
+from adventofcode.year_2017.day_01_2017 import part_one, part_two
 
 
 @pytest.mark.parametrize(["line", "expected"], [("1122", 3), ("1111", 4), ("1234", 0), ("91212129", 9)])

@@ -1,12 +1,9 @@
-from typing import Dict
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2021, 8, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     count = 0
     outputs = [s.split("|")[-1].strip() for s in input_data]
     for output in outputs:
@@ -18,8 +15,9 @@ def part_one(input_data: List[str]):
 
 
 def get_mapping(patterns):
-    pattern_of_1 = pattern_of_4 = None
-    mapping: Dict[str, int] = {}
+    pattern_of_1: set[str] = set()
+    pattern_of_4: set[str] = set()
+    mapping: dict[str, int] = {}
 
     for pattern in patterns:
         sorted_pattern_str = "".join(sorted(pattern))
@@ -83,10 +81,10 @@ def get_decoded_output(outputs, mapping):
 
 
 @solution_timer(2021, 8, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     count = 0
     for line in input_data:
-        patterns, digits = list(map(lambda x: x.strip().split(" "), line.split("|")))
+        patterns, digits = [x.strip().split(" ") for x in line.split("|")]
         mapping = get_mapping(patterns)
         count += int(get_decoded_output(digits, mapping))
     return count

@@ -1,21 +1,86 @@
-[build-system]
-build-backend = "setuptools.build_meta"
-requires = ["setuptools>=42.0", "setuptools_scm[toml]>=5", "wheel"]
-
-[tool.pytest.ini_options]
-testpaths = [
-  "tests",
+[project]
+name = "adventofcode"
+version = "0.1.0"
+description = "Collection of Advent of Code solutions"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Luke Eltiste", email = "luke343279@gmail.com" }]
+requires-python = ">=3.13"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: Implementation :: CPython",
+]
+dependencies = [
+  "more-itertools>=10",
+  "requests>=2.32",
+  "rich>=13",
 ]
 
-[tool.mypy]
-mypy_path = "src"
-allow_redefinition = true
-ignore_missing_imports = true
-ignore_missing_imports_per_module = true
-show_error_codes = true
-warn_redundant_casts = true
-warn_unreachable = true
-warn_unused_configs = true
+[project.urls]
+Repository = "https://github.com/Frazzer951/Advent-Of-Code"
 
-[tool.black]
+[project.scripts]
+generate-readme = "adventofcode.scripts.generate_readme:generate_readme"
+run-all = "adventofcode.scripts.runner:run_all"
+add-day = "adventofcode.scripts.add_day:add_day"
+
+[dependency-groups]
+dev = [
+  "pre-commit>=4",
+  "pytest>=8",
+  "pytest-cov>=6",
+  "pytest-mock>=3.14",
+  "ruff>=0.17",
+  "ty>=1.0",
+  "types-requests>=2.32",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["adventofcode"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
 line-length = 127
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "RUF", # ruff-specific
+]
+ignore = [
+  "E741", # single-letter names like `l` are idiomatic in puzzle code
+  "B905", # zip(strict=) adds noise; puzzle inputs are trusted and shaped
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/adventofcode/scripts/generate_readme.py" = ["RUF001"] # en dash is the intended README glyph
+
+[tool.ruff.lint.isort]
+known-first-party = ["adventofcode", "tests"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+include = ["src", "tests"]

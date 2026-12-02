@@ -1,10 +1,8 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def decipherCode(input_data, keypad=[[1, 2, 3], [4, 5, 6], [7, 8, 9]], x=1, y=1):
+def decipherCode(input_data, keypad=((1, 2, 3), (4, 5, 6), (7, 8, 9)), x=1, y=1):
     code = ""
     for line in input_data:
         for dir in line:
@@ -25,12 +23,12 @@ def decipherCode(input_data, keypad=[[1, 2, 3], [4, 5, 6], [7, 8, 9]], x=1, y=1)
 
 
 @solution_timer(2016, 2, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     return decipherCode(input_data)
 
 
 @solution_timer(2016, 2, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     keypad = [
         [None, None, 1, None, None],
         [None, 2, 3, 4, None],

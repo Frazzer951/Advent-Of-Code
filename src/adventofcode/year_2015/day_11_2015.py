@@ -1,5 +1,4 @@
 import re
-from typing import List
 
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
@@ -37,7 +36,7 @@ def check_pairs(password: str) -> bool:
     if len(pairs) < 2:
         return False
 
-    return pairs[0] != pairs[1]  # type: ignore
+    return pairs[0] != pairs[1]
 
 
 def check_sequential(password: str) -> bool:
@@ -88,7 +87,7 @@ def increment_password(password: str) -> str:
     seventh = sixth + 1  # e.g. 'c'
     eighth = seventh  # e.g. 'c'
 
-    password = "".join([chr(char) for char in int_password[:3] + [fourth, fifth, sixth, seventh, eighth]])
+    password = "".join([chr(char) for char in [*int_password[:3], fourth, fifth, sixth, seventh, eighth]])
 
     if not is_valid(password):
         raise ValueError("password invalid")
@@ -105,7 +104,7 @@ def increment_password_part_two(password: str) -> str:
 
     third = int_password[2] + 1
 
-    password = "".join([chr(x) for x in int_password[:2] + [third]]) + "aabcc"
+    password = "".join([chr(x) for x in [*int_password[:2], third]]) + "aabcc"
 
     if not is_valid(password):
         raise ValueError("password invalid")
@@ -114,7 +113,7 @@ def increment_password_part_two(password: str) -> str:
 
 
 @solution_timer(2015, 11, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     answer = increment_password(input_data[0])
 
     if not answer:
@@ -124,7 +123,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 11, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     answer = increment_password_part_two(input_data[0])
 
     if not answer:

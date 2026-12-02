@@ -1,5 +1,4 @@
 import re
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -24,7 +23,7 @@ def size_encoded(str):
 
 
 @solution_timer(2015, 8, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     count = 0
 
     for line in input_data:
@@ -37,7 +36,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 8, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     count = 0
 
     for line in input_data:

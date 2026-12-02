@@ -1,10 +1,8 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def check_slope(x: int, y: int, map: List[str]):
+def check_slope(x: int, y: int, map: list[str]):
     trees_hit = 0
     pos = (0, 0)
     width = len(map[0])
@@ -17,12 +15,12 @@ def check_slope(x: int, y: int, map: List[str]):
 
 
 @solution_timer(2020, 3, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     return check_slope(3, 1, input_data)
 
 
 @solution_timer(2020, 3, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     return (
         check_slope(1, 1, input_data)
         * check_slope(3, 1, input_data)

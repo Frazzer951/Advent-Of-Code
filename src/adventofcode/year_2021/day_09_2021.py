@@ -1,31 +1,29 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2021, 9, 1)
-def part_one(input_data: List[str]):
-    input_data = [[int(x) for x in row] for row in input_data]
+def part_one(input_data: list[str]):
+    heights = [[int(x) for x in row] for row in input_data]
 
     risk_level = 0
 
-    for j in range(len(input_data)):
-        for i in range(len(input_data[j])):
+    for j in range(len(heights)):
+        for i in range(len(heights[j])):
             if j - 1 >= 0:
-                if input_data[j - 1][i] <= input_data[j][i]:
+                if heights[j - 1][i] <= heights[j][i]:
                     continue
-            if j + 1 < len(input_data):
-                if input_data[j + 1][i] <= input_data[j][i]:
+            if j + 1 < len(heights):
+                if heights[j + 1][i] <= heights[j][i]:
                     continue
             if i - 1 >= 0:
-                if input_data[j][i - 1] <= input_data[j][i]:
+                if heights[j][i - 1] <= heights[j][i]:
                     continue
-            if i + 1 < len(input_data[j]):
-                if input_data[j][i + 1] <= input_data[j][i]:
+            if i + 1 < len(heights[j]):
+                if heights[j][i + 1] <= heights[j][i]:
                     continue
-            risk_level += input_data[j][i] + 1
-            # print(f"{input_data[j][i]}: {j} {i}")
+            risk_level += heights[j][i] + 1
+            # print(f"{heights[j][i]}: {j} {i}")
     return risk_level
 
 
@@ -47,10 +45,10 @@ def fillBasin(row, col, heatMap, basin):
 
 
 @solution_timer(2021, 9, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     heatMap = [[int(x) for x in row] for row in input_data]
-    basins: List[List[int]] = []
-    basin: List[int] = []
+    basins: list[list[int]] = []
+    basin: list[int] = []
     for row in range(len(heatMap)):
         for col in range(len(heatMap[row])):
             fillBasin(row, col, heatMap, basin)
@@ -60,8 +58,8 @@ def part_two(input_data: List[str]):
     basinSizes = sorted(len(basin) for basin in basins)
     largestBasins = basinSizes[-3:]
     finalProduct = 1
-    for basin in largestBasins:
-        finalProduct *= basin
+    for size in largestBasins:
+        finalProduct *= size
     return finalProduct
 
 
