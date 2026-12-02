@@ -1,5 +1,4 @@
 from itertools import groupby
-from typing import List
 
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
@@ -11,10 +10,10 @@ def lookAndSay(number):
 
 
 @solution_timer(2015, 10, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     value = input_data[0]
 
-    for i in range(0, 40):
+    for _i in range(40):
         value = lookAndSay(value)
 
     answer = len(value)
@@ -26,10 +25,10 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 10, 2)
-def part_two(input_data: List[str], times=40):
+def part_two(input_data: list[str], times=40):
     value = input_data[0]
 
-    for i in range(0, 50):
+    for _i in range(50):
         value = lookAndSay(value)
 
     answer = len(value)

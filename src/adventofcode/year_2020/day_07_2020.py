@@ -1,14 +1,12 @@
 from collections import defaultdict
-from typing import Dict
-from typing import List
-from typing import Set
-from typing import Tuple
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def numParents(bag: str, bags: Dict[str, List[str]], visited: Set[str] = set()):
+def numParents(bag: str, bags: dict[str, list[str]], visited: set[str] | None = None):
+    if visited is None:
+        visited = set()
     parents = bags[bag]
 
     for p_bag in parents:
@@ -19,21 +17,21 @@ def numParents(bag: str, bags: Dict[str, List[str]], visited: Set[str] = set()):
 
 
 @solution_timer(2020, 7, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     bags = defaultdict(list)
 
     for line in input_data:
         bag_type, content = line.split(" contain ")
         bag_type = bag_type.rsplit(maxsplit=1)[0]
         for content_line in content.split(", "):
-            amount, content_type = content_line.split(maxsplit=1)
+            _amount, content_type = content_line.split(maxsplit=1)
             content_type = content_type.rsplit(maxsplit=1)[0]
             bags[content_type].append(bag_type)
 
     return numParents("shiny gold", bags)
 
 
-def count_sub_bags(bag: str, bags: Dict[str, List[Tuple[str, int]]]):
+def count_sub_bags(bag: str, bags: dict[str, list[tuple[str, int]]]):
     sub_bags = bags[bag]
     count = 0
     for s_bag in sub_bags:
@@ -43,7 +41,7 @@ def count_sub_bags(bag: str, bags: Dict[str, List[Tuple[str, int]]]):
 
 
 @solution_timer(2020, 7, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     bags = defaultdict(list)
 
     for line in input_data:

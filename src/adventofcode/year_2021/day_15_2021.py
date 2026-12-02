@@ -1,9 +1,6 @@
 import heapq
 import math
 from collections import defaultdict
-from typing import Dict
-from typing import List
-from typing import Tuple
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -41,9 +38,9 @@ def distance(node, end):
 
 
 def a_star(start, end):
-    openSet: List[Tuple[int, Node]] = [(0, start)]
-    cameFrom: Dict[Node, Node] = {}
-    gScore: Dict[Node, float] = defaultdict(lambda: math.inf)
+    openSet: list[tuple[float, Node]] = [(0, start)]
+    cameFrom: dict[Node, Node] = {}
+    gScore: dict[Node, float] = defaultdict(lambda: math.inf)
     gScore[start] = 0
     fScore = defaultdict(lambda: math.inf)
     fScore[start] = distance(start, end)
@@ -64,7 +61,7 @@ def a_star(start, end):
 
 
 @solution_timer(2021, 15, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     data = [[int(x) for x in row] for row in input_data]
     width = len(data[0])
     height = len(data)
@@ -101,7 +98,7 @@ def part_2_input_mod(og_data):
 
 
 @solution_timer(2021, 15, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     og_data = [[int(x) for x in row] for row in input_data]
     data = part_2_input_mod(og_data)
     width = len(data[0])

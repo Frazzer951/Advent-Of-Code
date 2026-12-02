@@ -1,6 +1,4 @@
 from itertools import permutations
-from typing import Dict
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -22,17 +20,17 @@ def get_happiness(person1, person2):
 
 
 @solution_timer(2015, 13, 1)
-def part_one(input_data: List[str]):
-    people: Dict[str, Person] = dict()
+def part_one(input_data: list[str]):
+    people: dict[str, Person] = {}
 
     for line in input_data:
         split_line = line.split()
         if split_line[2] == "gain":
-            if split_line[0] not in people.keys():
+            if split_line[0] not in people:
                 people[split_line[0]] = Person(split_line[0])
             people[split_line[0]].add_relation(split_line[-1][:-1], int(split_line[3]))
         elif split_line[2] == "lose":
-            if split_line[0] not in people.keys():
+            if split_line[0] not in people:
                 people[split_line[0]] = Person(split_line[0])
             people[split_line[0]].add_relation(split_line[-1][:-1], -int(split_line[3]))
 
@@ -50,18 +48,18 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 13, 2)
-def part_two(input_data: List[str]):
-    people = dict()
+def part_two(input_data: list[str]):
+    people = {}
     people["Luke"] = Person("Luke")
 
     for line in input_data:
         split_line = line.split()
         if split_line[2] == "gain":
-            if split_line[0] not in people.keys():
+            if split_line[0] not in people:
                 people[split_line[0]] = Person(split_line[0])
             people[split_line[0]].add_relation(split_line[-1][:-1], int(split_line[3]))
         elif split_line[2] == "lose":
-            if split_line[0] not in people.keys():
+            if split_line[0] not in people:
                 people[split_line[0]] = Person(split_line[0])
             people[split_line[0]].add_relation(split_line[-1][:-1], -int(split_line[3]))
 

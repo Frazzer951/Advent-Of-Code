@@ -1,4 +1,5 @@
 import pytest
+
 from adventofcode.year_2015.day_25_2015 import getCode
 
 

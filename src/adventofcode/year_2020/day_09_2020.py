@@ -1,11 +1,9 @@
-from typing import List
-
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def is_valid(preamble: List[int], number: int):
+def is_valid(preamble: list[int], number: int):
     for num in preamble:
         if num > number:
             continue
@@ -17,7 +15,7 @@ def is_valid(preamble: List[int], number: int):
 
 
 @solution_timer(2020, 9, 1)
-def part_one(input_data: List[str], preamble_length: int = 25):
+def part_one(input_data: list[str], preamble_length: int = 25):
     nums = [int(x) for x in input_data]
     cur_pos = preamble_length
 
@@ -30,7 +28,7 @@ def part_one(input_data: List[str], preamble_length: int = 25):
     raise SolutionNotFoundException(2020, 9, 1)
 
 
-def find_continuous_sum(nums: List[int], target: int):
+def find_continuous_sum(nums: list[int], target: int):
     for i in range(len(nums)):
         cur_sum = 0
         for j in range(i, len(nums)):
@@ -44,7 +42,7 @@ def find_continuous_sum(nums: List[int], target: int):
 
 
 @solution_timer(2020, 9, 2)
-def part_two(input_data: List[str], preamble_length: int = 25):
+def part_two(input_data: list[str], preamble_length: int = 25):
     nums = [int(x) for x in input_data]
     cur_pos = preamble_length
 

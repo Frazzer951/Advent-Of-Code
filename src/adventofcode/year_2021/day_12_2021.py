@@ -1,14 +1,10 @@
-from typing import Dict
-from typing import List
-from typing import Set
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def pathfinder_1(nodes: Dict[str, Set[str]], node: str, history: List[str]):
+def pathfinder_1(nodes: dict[str, set[str]], node: str, history: list[str]):
     results = []
-    new_history = history + [node]
+    new_history = [*history, node]
     if node == "end":
         return [new_history]
     for neighbor in nodes[node]:
@@ -18,9 +14,9 @@ def pathfinder_1(nodes: Dict[str, Set[str]], node: str, history: List[str]):
     return results
 
 
-def pathfinder_2(nodes: Dict[str, Set[str]], node: str, history: List[str]):
+def pathfinder_2(nodes: dict[str, set[str]], node: str, history: list[str]):
     results = []
-    new_history = history + [node]
+    new_history = [*history, node]
     if node == "end":
         return [new_history]
     for neighbor in nodes[node]:
@@ -42,36 +38,36 @@ def pathfinder_2(nodes: Dict[str, Set[str]], node: str, history: List[str]):
 
 
 @solution_timer(2021, 12, 1)
-def part_one(input_data: List[str]):
-    nodes: Dict[str, Set[str]] = {}
+def part_one(input_data: list[str]):
+    nodes: dict[str, set[str]] = {}
     for line in input_data:
         n1, n2 = line.strip().split("-")
         if n1 in nodes:
             nodes[n1].add(n2)
         else:
             nodes[n1] = {n2}
-        if n2 in nodes.keys():
+        if n2 in nodes:
             nodes[n2].add(n1)
         else:
             nodes[n2] = {n1}
-    paths = pathfinder_1(nodes, "start", list())
+    paths = pathfinder_1(nodes, "start", [])
     return len(paths)
 
 
 @solution_timer(2021, 12, 2)
-def part_two(input_data: List[str]):
-    nodes: Dict[str, Set[str]] = {}
+def part_two(input_data: list[str]):
+    nodes: dict[str, set[str]] = {}
     for line in input_data:
         n1, n2 = line.strip().split("-")
         if n1 in nodes:
             nodes[n1].add(n2)
         else:
             nodes[n1] = {n2}
-        if n2 in nodes.keys():
+        if n2 in nodes:
             nodes[n2].add(n1)
         else:
             nodes[n2] = {n1}
-    paths = pathfinder_2(nodes, "start", list())
+    paths = pathfinder_2(nodes, "start", [])
     return len(paths)
 
 

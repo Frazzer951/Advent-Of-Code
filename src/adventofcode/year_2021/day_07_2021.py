@@ -1,18 +1,17 @@
 import math
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def calculate_fuel_cost(heights: List[int], position: int):
+def calculate_fuel_cost(heights: list[int], position: int):
     cost = 0
     for height in heights:
         cost += abs(height - position)
     return cost
 
 
-def calculate_fuel_cost_2(heights: List[int], position: int):
+def calculate_fuel_cost_2(heights: list[int], position: int):
     cost = 0
     for height in heights:
         diff = abs(height - position)
@@ -21,15 +20,15 @@ def calculate_fuel_cost_2(heights: List[int], position: int):
 
 
 @solution_timer(2021, 7, 1)
-def part_one(input_data: List[str]):
-    input_data = [int(x) for x in input_data[0].split(",")]
-    min_val = min(input_data)
-    max_val = max(input_data)
+def part_one(input_data: list[str]):
+    heights = [int(x) for x in input_data[0].split(",")]
+    min_val = min(heights)
+    max_val = max(heights)
 
     min_cost = math.inf
 
     for i in range(min_val, max_val + 1):
-        cost = calculate_fuel_cost(input_data, i)
+        cost = calculate_fuel_cost(heights, i)
         if cost < min_cost:
             min_cost = cost
 
@@ -37,15 +36,15 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 7, 2)
-def part_two(input_data: List[str]):
-    input_data = [int(x) for x in input_data[0].split(",")]
-    min_val = min(input_data)
-    max_val = max(input_data)
+def part_two(input_data: list[str]):
+    heights = [int(x) for x in input_data[0].split(",")]
+    min_val = min(heights)
+    max_val = max(heights)
 
     min_cost = math.inf
 
     for i in range(min_val, max_val + 1):
-        cost = calculate_fuel_cost_2(input_data, i)
+        cost = calculate_fuel_cost_2(heights, i)
         if cost < min_cost:
             min_cost = cost
 

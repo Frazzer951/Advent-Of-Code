@@ -1,16 +1,16 @@
 import os
 import re
-from typing import Dict
-from typing import List
 
 from adventofcode.config import ROOT_DIR
-from adventofcode.util.module_helpers import clean_day
-from adventofcode.util.module_helpers import clean_year
-from adventofcode.util.module_helpers import get_full_day_paths
-from adventofcode.util.module_helpers import get_full_year_paths
-from adventofcode.util.module_helpers import get_functions_from_day_file
+from adventofcode.util.module_helpers import (
+    clean_day,
+    clean_year,
+    get_full_day_paths,
+    get_full_year_paths,
+    get_functions_from_day_file,
+)
 
-YearDayType = Dict[int, Dict[int, Dict[str, bool]]]
+YearDayType = dict[int, dict[int, dict[str, bool]]]
 
 
 def generate_readme():
@@ -84,12 +84,12 @@ def _count_stars() -> int:
 
 def _update_year_readme(year: int) -> None:
     found = _find_completed_days()[year]
-    header: List[str] = [f"# {year}"]
+    header: list[str] = [f"# {year}"]
 
     days = found.keys()
     completed_parts = sum(len(parts.keys()) for parts in found.values())
-    body: List[str] = [
-        f'Solutions for {len(days)} {"day" if len(days) == 0 else "days"} in {year} '
+    body: list[str] = [
+        f"Solutions for {len(days)} {'day' if len(days) == 0 else 'days'} in {year} "
         f"with a total of {completed_parts} stars collected",
         "",
     ]
@@ -103,8 +103,8 @@ def _update_year_readme(year: int) -> None:
         f.write("\n")
 
 
-def _create_year_overview(completed_days: Dict[int, Dict[str, bool]], missing: bool = False) -> List[str]:
-    text: List[str] = ["| day   | part one | part two |", "| :---: | :------: | :------: |"]
+def _create_year_overview(completed_days: dict[int, dict[str, bool]], missing: bool = False) -> list[str]:
+    text: list[str] = ["| day   | part one | part two |", "| :---: | :------: | :------: |"]
 
     if not missing:
         for day, parts in completed_days.items():
@@ -116,9 +116,7 @@ def _create_year_overview(completed_days: Dict[int, Dict[str, bool]], missing: b
             if i not in completed_days:
                 text.append(f"| {i:02} | ❌ | ❌ |")
             elif len(completed_days[i]) != 2:
-                part_one = "❌" if completed_days[i]["part_one"] else "❌"
-                part_two = "❌" if completed_days[i]["part_two"] else "❌"
-                text.append(f"| {i:02} | {part_one} | {part_two} |")
+                text.append(f"| {i:02} | ❌ | ❌ |")
         if 25 not in completed_days:
             text.append(f"| {25:02} | ❌ | – |")
     return text

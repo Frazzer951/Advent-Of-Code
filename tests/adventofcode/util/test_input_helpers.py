@@ -1,12 +1,9 @@
-# type: ignore
 import os
 
 import pytest_mock
+
 from adventofcode.util import input_helpers
-from adventofcode.util.input_helpers import _get_input
-from adventofcode.util.input_helpers import _read_file
-from adventofcode.util.input_helpers import get_input_for_day
-from adventofcode.util.input_helpers import get_input_for_day_as_str
+from adventofcode.util.input_helpers import _get_input, _read_file, get_input_for_day, get_input_for_day_as_str
 
 
 def test_get_input_for_day(mocker: pytest_mock.MockerFixture):
@@ -17,7 +14,7 @@ def test_get_input_for_day(mocker: pytest_mock.MockerFixture):
     input_helpers.ROOT_DIR = "dir"
 
     data = get_input_for_day(2020, 1)
-    assert ["c0ffee", "cafe"] == data
+    assert data == ["c0ffee", "cafe"]
     mock_get_input.assert_called_with(os.path.normpath("dir/inputs/2020/day_01.txt"))
 
     input_helpers.ROOT_DIR = original_root_dir
@@ -31,7 +28,7 @@ def test_get_input_for_day_as_str(mocker: pytest_mock.MockerFixture):
     input_helpers.ROOT_DIR = "dir"
 
     data = get_input_for_day_as_str(2020, 1)
-    assert "c0ffee\ncafe" == data
+    assert data == "c0ffee\ncafe"
     mock_read_file.assert_called_with(os.path.normpath("dir/inputs/2020/day_01.txt"))
 
     input_helpers.ROOT_DIR = original_root_dir
@@ -41,10 +38,10 @@ def test__get_input(mocker: pytest_mock.MockerFixture):
     mock_read_lines = mocker.patch("adventofcode.util.input_helpers._read_lines")
     mock_read_lines.return_value = ["c0ffee\n", "cafe\n"]
     data = _get_input("testfile.text")
-    assert ["c0ffee", "cafe"] == data
+    assert data == ["c0ffee", "cafe"]
 
 
 def test__read_file(mocker: pytest_mock.MockerFixture):
     mocker.patch("builtins.open", mocker.mock_open(read_data="test input"))
     content = _read_file("testfile.txt")
-    assert "test input" == content
+    assert content == "test input"

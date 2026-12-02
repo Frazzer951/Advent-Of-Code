@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from typing import List
 
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
@@ -7,7 +6,7 @@ from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2020, 8, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     acc = 0
     ip = 0
     visited = set()
@@ -34,7 +33,7 @@ class Command:
     arg: int
 
 
-def run_code(code: List[Command]):
+def run_code(code: list[Command]):
     acc = 0
     ip = 0
     visited = set()
@@ -56,7 +55,7 @@ def run_code(code: List[Command]):
 
 
 @solution_timer(2020, 8, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     code = []
     jmp_nop_locs = []
 

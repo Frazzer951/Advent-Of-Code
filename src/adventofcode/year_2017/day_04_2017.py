@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -10,7 +8,7 @@ def is_valid_passphrase(passphrase: str) -> bool:
 
 
 @solution_timer(2017, 4, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     count = 0
     for passphrase in input_data:
         if is_valid_passphrase(passphrase):
@@ -24,7 +22,7 @@ def is_valid_passphrase_2(passphrase: str) -> bool:
 
 
 @solution_timer(2017, 4, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     count = 0
     for passphrase in input_data:
         if is_valid_passphrase_2(passphrase):

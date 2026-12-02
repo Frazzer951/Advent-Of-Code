@@ -1,4 +1,5 @@
 import pytest
+
 from adventofcode.year_2020.day_05_2020 import get_seat_from_code
 
 

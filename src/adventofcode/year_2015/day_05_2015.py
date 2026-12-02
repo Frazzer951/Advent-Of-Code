@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -26,7 +24,7 @@ def isNice_1(word):
 
 
 @solution_timer(2015, 5, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     count = 0
     for word in input_data:
         if isNice_1(word):
@@ -53,7 +51,7 @@ def isNice_2(word):
 
 
 @solution_timer(2015, 5, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     count = 0
     for word in input_data:
         if isNice_2(word):

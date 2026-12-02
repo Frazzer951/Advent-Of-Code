@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -9,14 +7,14 @@ def getCode(x, y):
 
     val = 20151125
 
-    for i in range(pos):
+    for _i in range(pos):
         val = val * 252533 % 33554393
 
     return val
 
 
 @solution_timer(2015, 25, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     input_data = input_data[0].split()
     x = int(input_data[-3].strip(","))
     y = int(input_data[-1].strip("."))
@@ -24,7 +22,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 25, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     return "2015 Finished"
 
 

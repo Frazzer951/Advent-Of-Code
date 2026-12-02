@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -28,7 +26,7 @@ def get_seat_from_code(seat_code: str):
 
 
 @solution_timer(2020, 5, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     highest_seat_code = 0
     for code in input_data:
         seat_code = get_seat_from_code(code)
@@ -38,7 +36,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2020, 5, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     codes = []
     for code in input_data:
         codes.append(get_seat_from_code(code))

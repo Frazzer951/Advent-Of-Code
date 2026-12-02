@@ -1,11 +1,9 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2017, 1, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     data = [int(x) for x in input_data[0]]
 
     sum = 0
@@ -18,7 +16,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2017, 1, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     data = [int(x) for x in input_data[0]]
 
     sum = 0

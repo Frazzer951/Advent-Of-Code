@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -38,12 +36,12 @@ def sim_code(input, registers=None):
 
 
 @solution_timer(2015, 23, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     return sim_code(input_data)["b"]
 
 
 @solution_timer(2015, 23, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     return sim_code(input_data, {"a": 1, "b": 0})["b"]
 
 

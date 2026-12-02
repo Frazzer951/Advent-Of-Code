@@ -1,12 +1,10 @@
-from typing import List
-
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def parse_boards(input_str: List[str]):
-    curBoard: List[List[int]] = []
+def parse_boards(input_str: list[str]):
+    curBoard: list[list[int]] = []
     for line in input_str:
         if len(line) == 0:
             yield curBoard
@@ -17,7 +15,7 @@ def parse_boards(input_str: List[str]):
         yield curBoard
 
 
-def isWinner(board: List[List[int]], nums: List[int]):
+def isWinner(board: list[list[int]], nums: list[int]):
     for i in range(5):
         rowWinner = True
         colWinner = True
@@ -36,7 +34,7 @@ def isWinner(board: List[List[int]], nums: List[int]):
 
 
 @solution_timer(2021, 4, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     nums = [int(x) for x in input_data[0].split(",")]
     input_data = input_data[2:]
     boards = list(parse_boards(input_data))
@@ -54,7 +52,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 4, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     nums = [int(x) for x in input_data[0].split(",")]
     input_data = input_data[2:]
     boards = list(parse_boards(input_data))

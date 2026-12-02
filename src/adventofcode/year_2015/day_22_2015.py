@@ -1,6 +1,4 @@
 import math
-from typing import Dict
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -68,7 +66,7 @@ def try_all_spells(game, min_mana_spent, new_games):
 
     for spell in castable_spells:
         sub_game = game.copy()
-        sub_game["spells_cast"] = list(sub_game["spells_cast"]) + [spell]
+        sub_game["spells_cast"] = [*list(sub_game["spells_cast"]), spell]
         sub_game["mana_spent"] = sub_game["mana_spent"] + SPELL_COSTS[spell]
 
         player_turn(sub_game, spell)
@@ -94,7 +92,7 @@ def try_all_spells(game, min_mana_spent, new_games):
 
 
 def try_all_games(games, min_mana_spent, part2):
-    new_games: List[Dict[str, int]] = []
+    new_games: list[dict[str, int]] = []
     for game in games:
         if part2:
             game["player_hp"] -= 1
@@ -121,7 +119,7 @@ def find_minimal_mana(game, part2=False):
 
 
 @solution_timer(2015, 22, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     initial_game = {
         "player_hp": 50,
         "player_mana": 500,
@@ -138,7 +136,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 22, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     initial_game = {
         "player_hp": 50,
         "player_mana": 500,

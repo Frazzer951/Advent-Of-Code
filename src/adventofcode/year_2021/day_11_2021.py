@@ -1,13 +1,10 @@
 from copy import deepcopy
-from typing import List
-from typing import Set
-from typing import Tuple
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
-def increment_levels(levels: List[List[int]], row: int, col: int, updated: Set[Tuple[int, int]]):
+def increment_levels(levels: list[list[int]], row: int, col: int, updated: set[tuple[int, int]]):
     for r in range(row - 1, row + 2):
         for c in range(col - 1, col + 2):
             if r == row and c == col:
@@ -19,7 +16,7 @@ def increment_levels(levels: List[List[int]], row: int, col: int, updated: Set[T
                     increment_levels(levels, r, c, updated)
 
 
-def next_step(energy_levels: List[List[int]]):
+def next_step(energy_levels: list[list[int]]):
     new_levels = deepcopy(energy_levels)
     flashes = 0
     updated = set()
@@ -39,7 +36,7 @@ def next_step(energy_levels: List[List[int]]):
 
 
 @solution_timer(2021, 11, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     energy_levels = [[int(x) for x in line] for line in input_data]
     flash_count = 0
     for _ in range(100):
@@ -49,7 +46,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2021, 11, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     energy_levels = [[int(x) for x in line] for line in input_data]
     flash_count = 0
     required_flashes = len(input_data) * len(input_data[0])

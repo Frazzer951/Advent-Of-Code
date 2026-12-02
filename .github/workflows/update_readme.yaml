@@ -13,18 +13,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: "3.9"
+          python-version: "3.13"
       - name: Install package
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .
+        run: uv sync --locked --no-dev
       - name: Generate new README
-        run: |
-          generate-readme
+        run: uv run --no-sync generate-readme
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: "chore: Update README.md"

@@ -1,5 +1,4 @@
-from adventofcode.year_2015.day_18_2015 import iterateBoard
-from adventofcode.year_2015.day_18_2015 import iterateBoard2
+from adventofcode.year_2015.day_18_2015 import iterateBoard, iterateBoard2
 
 
 def test_part_one():

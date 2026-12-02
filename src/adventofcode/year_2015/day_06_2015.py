@@ -1,11 +1,12 @@
-from typing import List
+import functools
+import operator
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2015, 6, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     lights = [[False for _ in range(1000)] for _ in range(1000)]
     for line in input_data:
         command = line.split()
@@ -35,7 +36,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2015, 6, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     lights = [[0 for _ in range(1000)] for _ in range(1000)]
     for line in input_data:
         command = line.split()
@@ -63,7 +64,7 @@ def part_two(input_data: List[str]):
             for i in range(x1, x2 + 1):
                 for j in range(y1, y2 + 1):
                     lights[i][j] += 2
-    return sum(sum(lights, []))
+    return sum(functools.reduce(operator.iadd, lights, []))
 
 
 if __name__ == "__main__":

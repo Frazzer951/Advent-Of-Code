@@ -2,15 +2,10 @@ import cProfile
 import os
 import pstats
 import time
-from typing import Any
-from typing import Callable
-from typing import Dict
-from typing import List
-from typing import Literal
-from typing import Tuple
+from collections.abc import Callable
+from typing import Any, Literal
 
-from adventofcode.config import RUNNING_ALL
-from adventofcode.config import RUNNING_BENCHMARKS
+from adventofcode.config import RUNNING_ALL, RUNNING_BENCHMARKS
 from adventofcode.util.console import console
 from adventofcode.util.exceptions import SolutionNotFoundException
 
@@ -48,10 +43,10 @@ def _get_prefix(year: int, day: int, part: int, version: str) -> str:
     return prefix
 
 
-def solution_timer(year: int, day: int, part: int, version: str = ""):  # noqa: C901, type: ignore
+def solution_timer(year: int, day: int, part: int, version: str = ""):
     prefix = _get_prefix(year, day, part, version)
 
-    def decorator(func: Callable):  # type: ignore
+    def decorator(func: Callable):
         def wrapper(*args, **kwargs):
             try:
                 start = time.perf_counter()
@@ -81,10 +76,10 @@ def solution_timer(year: int, day: int, part: int, version: str = ""):  # noqa: 
 
 def solution_profiler(
     year: int, day: int, part: int, version: str = "", stats_amount: int = 10, sort: Literal["time", "cumulative"] = "time"
-):  # noqa: C901, type: ignore
+):
     prefix = _get_prefix(year, day, part, version)
 
-    def decorator(func: Callable):  # type: ignore
+    def decorator(func: Callable):
         def wrapper(*args, **kwargs):
             with cProfile.Profile() as profiler:
                 solution = func(*args, **kwargs)
@@ -108,8 +103,8 @@ def solution_profiler(
     return decorator
 
 
-def memoize(func: Callable):  # type: ignore
-    cache: Dict[Any, Any] = dict()
+def memoize(func: Callable):
+    cache: dict[Any, Any] = {}
 
     def memoized_func(*args):
         if args in cache:
@@ -122,14 +117,14 @@ def memoize(func: Callable):  # type: ignore
     return memoized_func
 
 
-def manhattan_distance(start: Tuple[int, int], end: Tuple[int, int]):
+def manhattan_distance(start: tuple[int, int], end: tuple[int, int]):
     x1, y1 = start
     x2, y2 = end
     return abs(x1 - x2) + abs(y1 - y2)
 
 
-def grid_to_string(grid: Dict[Tuple[int, int], Any]) -> str:
-    lines: List[str] = []
+def grid_to_string(grid: dict[tuple[int, int], Any]) -> str:
+    lines: list[str] = []
     max_x, max_y = max(grid.keys())
 
     for y in range(max_y + 1):

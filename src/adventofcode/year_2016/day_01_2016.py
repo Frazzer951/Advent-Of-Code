@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -91,13 +89,13 @@ def numBlocksAway_2(moves):
 
 
 @solution_timer(2016, 1, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     input_data = [x.strip(",") for x in input_data[0].split()]
     return numBlocksAway_1(input_data)
 
 
 @solution_timer(2016, 1, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     input_data = [x.strip(",") for x in input_data[0].split()]
     return numBlocksAway_2(input_data)
 

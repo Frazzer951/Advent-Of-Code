@@ -1,14 +1,13 @@
 import os
 import sys
 from argparse import ArgumentParser
-from typing import List
-from typing import Tuple
+
+from requests import HTTPError
 
 from adventofcode.config import ROOT_DIR
 from adventofcode.scripts.get_inputs import get_input
 from adventofcode.util.console import console
 from adventofcode.util.input_helpers import get_input_for_day
-from requests import HTTPError  # noqa
 
 
 def add_day():
@@ -113,7 +112,7 @@ def write_template(filename: str, template: str):
         f.write(template)
 
 
-def _parse_args(args: List[str]) -> Tuple[int, int]:
+def _parse_args(args: list[str]) -> tuple[int, int]:
     parser = ArgumentParser(description="Add a day")
     parser.add_argument("year", type=int, help="The year of the exercise")
     parser.add_argument("day", type=int, help="The day of the exercise")

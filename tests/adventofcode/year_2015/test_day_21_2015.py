@@ -1,6 +1,6 @@
 import pytest
-from adventofcode.year_2015.day_21_2015 import simFight
-from adventofcode.year_2015.day_21_2015 import stats
+
+from adventofcode.year_2015.day_21_2015 import simFight, stats
 
 
 @pytest.mark.parametrize(

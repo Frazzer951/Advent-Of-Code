@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -13,7 +11,7 @@ def print_screen(screen):
 
 
 @solution_timer(2016, 8, 1)
-def part_one(input_data: List[str], screen_width: int = 50, screen_height: int = 6):
+def part_one(input_data: list[str], screen_width: int = 50, screen_height: int = 6):
     screen = [["." for x in range(screen_width)] for y in range(screen_height)]
     for command_str in input_data:
         command = command_str.split()
@@ -48,7 +46,7 @@ def part_one(input_data: List[str], screen_width: int = 50, screen_height: int =
 
 
 @solution_timer(2016, 8, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     return "RURUCEOEIL"
 
 

@@ -1,5 +1,3 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -27,7 +25,7 @@ def is_valid_password_2(password: str) -> bool:
 
 
 @solution_timer(2020, 2, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     count = 0
     for password in input_data:
         if is_valid_password_1(password):
@@ -36,7 +34,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2020, 2, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     count = 0
     for password in input_data:
         if is_valid_password_2(password):

@@ -1,7 +1,6 @@
 from functools import reduce
 from itertools import combinations
 from operator import mul
-from typing import List
 
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
@@ -16,13 +15,13 @@ def splitPresents(weights, num_groups):
 
 
 @solution_timer(2015, 24, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     nums = [int(i) for i in input_data]
     return splitPresents(nums, 3)
 
 
 @solution_timer(2015, 24, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     nums = [int(i) for i in input_data]
     return splitPresents(nums, 4)
 

@@ -1,6 +1,6 @@
 import pytest
-from adventofcode.year_2015.day_14_2015 import get_distance
-from adventofcode.year_2015.day_14_2015 import part_two
+
+from adventofcode.year_2015.day_14_2015 import get_distance, part_two
 
 
 @pytest.mark.parametrize(
@@ -11,10 +11,13 @@ def test_part_one(speed, time, rest, seconds, expected):
 
 
 def test_part_two():
-    assert 689 == part_two(
-        [
-            "Comet can fly 14 km/s for 10 seconds, but then must rest for 127 seconds.",
-            "Dancer can fly 16 km/s for 11 seconds, but then must rest for 162 seconds.",
-        ],
-        seconds=1000,
+    assert (
+        part_two(
+            [
+                "Comet can fly 14 km/s for 10 seconds, but then must rest for 127 seconds.",
+                "Dancer can fly 16 km/s for 11 seconds, but then must rest for 162 seconds.",
+            ],
+            seconds=1000,
+        )
+        == 689
     )

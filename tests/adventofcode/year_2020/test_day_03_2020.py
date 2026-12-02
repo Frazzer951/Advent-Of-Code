@@ -15,4 +15,4 @@ def test_check_slope():
         "#...##....#",
         ".#..#...#.#",
     ]
-    assert 7 == check_slope(3, 1, map)
+    assert check_slope(3, 1, map) == 7

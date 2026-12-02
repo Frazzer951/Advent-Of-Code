@@ -1,6 +1,6 @@
 import pytest
-from adventofcode.year_2017.day_04_2017 import is_valid_passphrase
-from adventofcode.year_2017.day_04_2017 import is_valid_passphrase_2
+
+from adventofcode.year_2017.day_04_2017 import is_valid_passphrase, is_valid_passphrase_2
 
 
 @pytest.mark.parametrize(

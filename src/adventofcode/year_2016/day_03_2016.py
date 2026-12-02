@@ -1,11 +1,9 @@
-from typing import List
-
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 @solution_timer(2016, 3, 1)
-def part_one(input_data: List[str]):
+def part_one(input_data: list[str]):
     valid_triangles = 0
     for line in input_data:
         nums = line.strip().split(" ")
@@ -16,7 +14,7 @@ def part_one(input_data: List[str]):
 
 
 @solution_timer(2016, 3, 2)
-def part_two(input_data: List[str]):
+def part_two(input_data: list[str]):
     input = [line.strip().split(" ") for line in input_data]
     input = [[int(x) for x in line if x != ""] for line in input]
 
