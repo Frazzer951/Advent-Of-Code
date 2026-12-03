@@ -30,7 +30,7 @@ add-day = "adventofcode.scripts.add_day:add_day"
 [dependency-groups]
 dev = [
   "pre-commit>=4",
-  "pytest>=8",
+  "pytest>=9.2.0",
   "pytest-cov>=6",
   "pytest-mock>=3.14",
   "ruff>=0.17",
