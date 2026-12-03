@@ -15,7 +15,7 @@ classifiers = [
 ]
 dependencies = [
   "more-itertools>=10",
-  "requests>=2.32",
+  "requests>=2.34.2",
   "rich>=13",
 ]
 
