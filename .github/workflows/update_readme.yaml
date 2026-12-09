@@ -7,6 +7,7 @@ on:
     paths:
       - "src/adventofcode/year_*/**"
       - "src/adventofcode/scripts/generate_readme.py"
+      - "tests/**"
   workflow_dispatch:
 
 jobs:
@@ -18,7 +19,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install package
-        run: uv sync --locked --no-dev
+        run: uv sync --locked
       - name: Generate new README
         run: uv run --no-sync generate-readme
       - uses: stefanzweifel/git-auto-commit-action@v7

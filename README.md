@@ -3,7 +3,7 @@
 # Advent of Code ⭐️
 
 
-[![Stars collected](https://shields.io/static/v1?label=stars%20collected&message=134&color=yellow)](https://github.com/Frazzer951/Advent-Of-Code)
+[![Stars collected](https://shields.io/static/v1?label=stars%20collected&message=93&color=yellow)](https://github.com/Frazzer951/Advent-Of-Code)
 [![Tests](https://github.com/Frazzer951/Advent-Of-Code/actions/workflows/tests.yaml/badge.svg)](https://github.com/Frazzer951/Advent-Of-Code/actions/workflows/tests.yaml)
 
 ![advent of code](./image_dark.svg#gh-dark-mode-only)
@@ -21,31 +21,31 @@ Collection of my Advent of Code solutions<br>
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
-| 01 | ⭐️ | ⭐️ |
+| 01 | ⭐️ | ❔ |
 | 02 | ⭐️ | ⭐️ |
 | 03 | ⭐️ | ⭐️ |
-| 04 | ⭐️ | ⭐️ |
-| 05 | ⭐️ | ⭐️ |
+| 04 | ⭐️ | ❔ |
+| 05 | ❔ | ❔ |
 | 06 | ⭐️ | ⭐️ |
-| 07 | ⭐️ | ⭐️ |
-| 08 | ⭐️ | ⭐️ |
+| 07 | ⭐️ | ❔ |
+| 08 | ❔ | ❔ |
 | 09 | ⭐️ | ⭐️ |
-| 10 | ⭐️ | ⭐️ |
-| 11 | ⭐️ | ⭐️ |
+| 10 | ❔ | ❔ |
+| 11 | ❔ | ❔ |
 | 12 | ⭐️ | ⭐️ |
-| 13 | ⭐️ | ⭐️ |
+| 13 | ⭐️ | ❔ |
 | 14 | ⭐️ | ⭐️ |
 | 15 | ⭐️ | ⭐️ |
-| 16 | ⭐️ | ⭐️ |
+| 16 | ❔ | ❔ |
 | 17 | ⭐️ | ⭐️ |
 | 18 | ⭐️ | ⭐️ |
-| 19 | ⭐️ | ⭐️ |
-| 20 | ⭐️ | ⭐️ |
-| 21 | ⭐️ | ⭐️ |
-| 22 | ⭐️ | ⭐️ |
-| 23 | ⭐️ | ⭐️ |
+| 19 | ⭐️ | ❔ |
+| 20 | ❔ | ❔ |
+| 21 | ⭐️ | ❔ |
+| 22 | ❔ | ❔ |
+| 23 | ⭐️ | ❔ |
 | 24 | ⭐️ | ⭐️ |
-| 25 | ⭐️ | ⭐️ |
+| 25 | ⭐️ | ❔ |
 
 </p>
 </details>
@@ -56,16 +56,16 @@ Collection of my Advent of Code solutions<br>
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
-| 01 | ⭐️ | ⭐️ |
-| 02 | ⭐️ | ⭐️ |
-| 03 | ⭐️ | ⭐️ |
-| 04 | ⭐️ | ⭐️ |
+| 01 | ❔ | ❔ |
+| 02 | ❔ | ❔ |
+| 03 | ⭐️ | ❔ |
+| 04 | ⭐️ | ❔ |
 | 05 | ⭐️ | ⭐️ |
-| 06 | ⭐️ | ⭐️ |
-| 07 | ⭐️ | ⭐️ |
-| 08 | ⭐️ | ⭐️ |
+| 06 | ❔ | ❔ |
+| 07 | ❔ | ❔ |
+| 08 | ⭐️ | ❔ |
 | 09 | ⭐️ | ⭐️ |
-| 10 | ⭐️ | ⭐️ |
+| 10 | ⭐️ | ❔ |
 
 </p>
 </details>
@@ -92,9 +92,9 @@ Collection of my Advent of Code solutions<br>
 | :---: | :------: | :------: |
 | 01 | ⭐️ | ⭐️ |
 | 02 | ⭐️ | ⭐️ |
-| 03 | ⭐️ | ⭐️ |
+| 03 | ❔ | ❔ |
 | 04 | ⭐️ | ⭐️ |
-| 05 | ⭐️ | ⭐️ |
+| 05 | ❔ | ❔ |
 | 06 | ⭐️ | ⭐️ |
 | 07 | ⭐️ | ⭐️ |
 | 08 | ⭐️ | ⭐️ |
@@ -122,7 +122,7 @@ Collection of my Advent of Code solutions<br>
 | 10 | ⭐️ | ⭐️ |
 | 11 | ⭐️ | ⭐️ |
 | 12 | ⭐️ | ⭐️ |
-| 13 | ⭐️ | ⭐️ |
+| 13 | ⭐️ | ❔ |
 | 14 | ⭐️ | ⭐️ |
 | 15 | ⭐️ | ⭐️ |
 | 16 | ⭐️ | ⭐️ |
@@ -137,7 +137,7 @@ Collection of my Advent of Code solutions<br>
 | day   | part one | part two |
 | :---: | :------: | :------: |
 | 01 | ⭐️ | ⭐️ |
-| 02 | ⭐️ | ⭐️ |
+| 02 | ❌ | ❌ |
 
 </p>
 </details>

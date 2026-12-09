@@ -1,5 +1,5 @@
 # 2021
-Solutions for 16 days in 2021 with a total of 32 stars collected
+Solutions for 16 days in 2021 with a total of 31 stars collected
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
@@ -15,7 +15,7 @@ Solutions for 16 days in 2021 with a total of 32 stars collected
 | 10 | ⭐️ | ⭐️ |
 | 11 | ⭐️ | ⭐️ |
 | 12 | ⭐️ | ⭐️ |
-| 13 | ⭐️ | ⭐️ |
+| 13 | ⭐️ | ❔ |
 | 14 | ⭐️ | ⭐️ |
 | 15 | ⭐️ | ⭐️ |
 | 16 | ⭐️ | ⭐️ |
