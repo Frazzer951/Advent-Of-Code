@@ -34,12 +34,12 @@ dev = [
   "pytest-cov>=6",
   "pytest-mock>=3.17.0",
   "ruff>=0.17.6",
-  "ty>=1.0",
+  "ty>=1.2.0",
   "types-requests>=2.32",
 ]
 
 [build-system]
-requires = ["uv_build>=0.9,<0.14"]
+requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
