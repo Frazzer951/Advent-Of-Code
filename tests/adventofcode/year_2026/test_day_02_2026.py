@@ -8,6 +8,9 @@ def test_part_one(line, expected):
     assert expected == part_one(line)
 
 
-@pytest.mark.parametrize(["line", "expected"], [("", "")])
+@pytest.mark.parametrize(
+    ["line", "expected"],
+    [("rybryb", 32), ("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)],
+)
 def test_part_two(line, expected):
     assert expected == part_two(line)
