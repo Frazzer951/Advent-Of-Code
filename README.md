@@ -3,7 +3,7 @@
 # Advent of Code ⭐️
 
 
-[![Stars collected](https://shields.io/static/v1?label=stars%20collected&message=93&color=yellow)](https://github.com/Frazzer951/Advent-Of-Code)
+[![Stars collected](https://shields.io/static/v1?label=stars%20collected&message=95&color=yellow)](https://github.com/Frazzer951/Advent-Of-Code)
 [![Tests](https://github.com/Frazzer951/Advent-Of-Code/actions/workflows/tests.yaml/badge.svg)](https://github.com/Frazzer951/Advent-Of-Code/actions/workflows/tests.yaml)
 
 ![advent of code](./image_dark.svg#gh-dark-mode-only)
@@ -137,7 +137,7 @@ Collection of my Advent of Code solutions<br>
 | day   | part one | part two |
 | :---: | :------: | :------: |
 | 01 | ⭐️ | ⭐️ |
-| 02 | ❌ | ❌ |
+| 02 | ⭐️ | ⭐️ |
 
 </p>
 </details>
