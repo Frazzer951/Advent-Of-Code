@@ -21,6 +21,6 @@ jobs:
         run: uv sync --locked --no-dev
       - name: Generate new README
         run: uv run --no-sync generate-readme
-      - uses: stefanzweifel/git-auto-commit-action@v6
+      - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: Update README.md"
