@@ -7,7 +7,7 @@ from adventofcode.util.input_helpers import get_input_for_day
 def part_one(input_data: list[str]):
     answer = ""
 
-    if not answer:
+    if not answer:  # ty: ignore[redundant-condition]
         raise SolutionNotFoundException({year}, {day}, 1)
 
     return answer
@@ -17,7 +17,7 @@ def part_one(input_data: list[str]):
 def part_two(input_data: list[str]):
     answer = ""
 
-    if not answer:
+    if not answer:  # ty: ignore[redundant-condition]
         raise SolutionNotFoundException({year}, {day}, 2)
 
     return answer
