@@ -1,7 +1,7 @@
 version: 2
 
 updates:
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "daily"
@@ -11,6 +11,10 @@ updates:
       prefix: "chore:"
     assignees:
       - "frazzer951"
+    groups:
+      python-deps:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -22,3 +26,7 @@ updates:
       prefix: "chore:"
     assignees:
       - "frazzer951"
+    groups:
+      actions:
+        patterns:
+          - "*"
