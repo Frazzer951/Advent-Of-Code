@@ -1,13 +1,13 @@
 # 2020
-Solutions for 10 days in 2020 with a total of 20 stars collected
+Solutions for 10 days in 2020 with a total of 16 stars collected
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
 | 01 | ⭐️ | ⭐️ |
 | 02 | ⭐️ | ⭐️ |
-| 03 | ⭐️ | ⭐️ |
+| 03 | ❔ | ❔ |
 | 04 | ⭐️ | ⭐️ |
-| 05 | ⭐️ | ⭐️ |
+| 05 | ❔ | ❔ |
 | 06 | ⭐️ | ⭐️ |
 | 07 | ⭐️ | ⭐️ |
 | 08 | ⭐️ | ⭐️ |
