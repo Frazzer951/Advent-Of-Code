@@ -60,9 +60,9 @@ def part_two(input_data: list[str]):
     count = 0
     for x, y in trees:
         for x2, y2 in trees:
-            if x2 >= x and y2 >= y and (x2 != x or y2 != y):
+            if x2 > x and y2 >= y:
                 c, d = get_rotated_coords((x, y), (x2, y2))
-                if c[1] > y and d[1] > y and c in trees and d in trees:
+                if c in trees and d in trees:
                     count += 1
 
     return count
