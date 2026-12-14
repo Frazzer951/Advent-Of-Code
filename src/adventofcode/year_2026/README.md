@@ -1,8 +1,9 @@
 # 2026
-Solutions for 3 days in 2026 with a total of 6 stars collected
+Solutions for 4 days in 2026 with a total of 7 stars collected
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
 | 01 | ⭐️ | ⭐️ |
 | 02 | ⭐️ | ⭐️ |
 | 03 | ⭐️ | ⭐️ |
+| 04 | ⭐️ | ❌ |
