@@ -1,4 +1,3 @@
-from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -39,14 +38,34 @@ def part_one(input_data: list[str]):
     return squares
 
 
+def get_rotated_coords(tree_a: tuple[int, int], tree_b: tuple[int, int]) -> tuple[tuple[int, int], tuple[int, int]]:
+    x1, y1 = tree_a
+    x2, y2 = tree_b
+
+    dx = x2 - x1
+    dy = y2 - y1
+
+    return ((x2 - dy, y2 + dx), (x1 - dy, y1 + dx))
+
+
 @solution_timer(2026, 3, 2)
 def part_two(input_data: list[str]):
-    answer = ""
+    trees = set()
 
-    if not answer:  # ty: ignore[redundant-condition]
-        raise SolutionNotFoundException(2026, 3, 2)
+    for y, line in enumerate(input_data):
+        for x, char in enumerate(line):
+            if char == "#":
+                trees.add((x, y))
 
-    return answer
+    count = 0
+    for x, y in trees:
+        for x2, y2 in trees:
+            if x2 >= x and y2 >= y and (x2 != x or y2 != y):
+                c, d = get_rotated_coords((x, y), (x2, y2))
+                if c[1] > y and d[1] > y and c in trees and d in trees:
+                    count += 1
+
+    return count
 
 
 if __name__ == "__main__":
