@@ -11,11 +11,12 @@ for i in range(25):
     inc[alp[i]] = alp[i + 1]
 
 
-PAIR_PATTERN = re.compile(r"(([a-z])\2)+")
+FORBIDDEN = "iol"
+PAIR_PATTERN = re.compile(r"([a-z])\1")
 
 
 def check_characters(password: str) -> bool:
-    for char in ["i", "o", "l"]:
+    for char in FORBIDDEN:
         if char in password:
             return False
 
@@ -31,12 +32,7 @@ def check_lowercase(password: str) -> bool:
 
 
 def check_pairs(password: str) -> bool:
-    pairs = PAIR_PATTERN.findall(password)
-
-    if len(pairs) < 2:
-        return False
-
-    return pairs[0] != pairs[1]
+    return len(set(PAIR_PATTERN.findall(password))) >= 2
 
 
 def check_sequential(password: str) -> bool:
@@ -74,40 +70,23 @@ def is_valid(password: str) -> bool:
     return True
 
 
+def next_password(password: str) -> str:
+    # Anything keeping a forbidden letter is invalid, so jump straight past it
+    for i, char in enumerate(password):
+        if char in FORBIDDEN:
+            return password[:i] + inc[char] + "a" * (len(password) - i - 1)
+
+    stem = password.rstrip("z")
+    if not stem:
+        return "a" * len(password)
+
+    return stem[:-1] + inc[stem[-1]] + "a" * (len(password) - len(stem))
+
+
 def increment_password(password: str) -> str:
-    int_password = [ord(char) for char in password]
-
-    # We need the earliest occurrence of two pairs (aa, cc) and one sequence (abc).
-    # this is 5 characters (e.g. aabcc), so we can ignore the first three characters
-    # and try to find the sequence based on the fourth letter
-
-    fourth = int_password[3]  # e.g. 'a'
-    fifth = fourth  # e.g. 'a'
-    sixth = fourth + 1  # e.g. 'b'
-    seventh = sixth + 1  # e.g. 'c'
-    eighth = seventh  # e.g. 'c'
-
-    password = "".join([chr(char) for char in [*int_password[:3], fourth, fifth, sixth, seventh, eighth]])
-
-    if not is_valid(password):
-        raise ValueError("password invalid")
-
-    return password
-
-
-def increment_password_part_two(password: str) -> str:
-    int_password = [ord(char) for char in password]
-
-    # We need the earliest occurrence of two pairs (aa, cc) and one sequence (abc).
-    # this is 5 characters (e.g. aabcc), for part two we need to ignore the first 2 characters
-    # and increase the third by one. Then we can add the aabcc
-
-    third = int_password[2] + 1
-
-    password = "".join([chr(x) for x in [*int_password[:2], third]]) + "aabcc"
-
-    if not is_valid(password):
-        raise ValueError("password invalid")
+    password = next_password(password)
+    while not is_valid(password):
+        password = next_password(password)
 
     return password
 
@@ -124,7 +103,7 @@ def part_one(input_data: list[str]):
 
 @solution_timer(2015, 11, 2)
 def part_two(input_data: list[str]):
-    answer = increment_password_part_two(input_data[0])
+    answer = increment_password(increment_password(input_data[0]))
 
     if not answer:
         raise SolutionNotFoundException(2015, 11, 2)

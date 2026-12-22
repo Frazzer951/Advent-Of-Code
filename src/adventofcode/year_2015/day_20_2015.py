@@ -1,11 +1,14 @@
+from math import ceil
+
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
 
 def firstHouseOverNum(n):
-    house = [0] * int(n / 10)
-    for i in range(1, int(n / 10)):
-        for j in range(i, int(n / 10), i):
+    size = ceil(n / 10) + 1
+    house = [0] * size
+    for i in range(1, size):
+        for j in range(i, size, i):
             house[j] += i * 10
     for i in range(len(house)):
         if house[i] >= n:
@@ -13,9 +16,10 @@ def firstHouseOverNum(n):
 
 
 def firstHouseOverNum2(n):
-    house = [0] * int(n / 10)
-    for i in range(1, int(n / 10)):
-        for j in range(i, min(int(n / 10), 50 * i), i):
+    size = ceil(n / 10) + 1
+    house = [0] * size
+    for i in range(1, size):
+        for j in range(i, min(size, 50 * i + 1), i):
             house[j] += i * 11
     for i in range(len(house)):
         if house[i] >= n:
