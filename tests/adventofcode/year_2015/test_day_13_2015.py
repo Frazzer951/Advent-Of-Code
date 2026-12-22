@@ -1,4 +1,4 @@
-from adventofcode.year_2015.day_13_2015 import part_one
+from adventofcode.year_2015.day_13_2015 import Person, get_happiness, part_one
 
 
 def test_part_one():
@@ -21,3 +21,11 @@ def test_part_one():
         )
         == 330
     )
+
+
+def test_get_happiness():
+    alice = Person("Alice")
+    alice.add_relation("David", -2)
+    david = Person("David")
+    david.add_relation("Alice", 46)
+    assert get_happiness(alice, david) == 44
