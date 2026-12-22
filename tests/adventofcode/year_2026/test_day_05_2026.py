@@ -63,6 +63,6 @@ def test_part_one(line, expected):
     assert expected == part_one(line)
 
 
-@pytest.mark.parametrize(["line", "expected"], [("", "")])
+@pytest.mark.parametrize(["line", "expected"], [(["[9] [*9] [/2] [1->9] [oct] [bksp]"], 35332647)])
 def test_part_two(line, expected):
     assert expected == part_two(line)
