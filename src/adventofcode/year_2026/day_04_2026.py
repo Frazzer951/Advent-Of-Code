@@ -1,6 +1,5 @@
 from collections import deque
 
-from adventofcode.util.exceptions import SolutionNotFoundException
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -53,12 +52,7 @@ def part_one(input_data: list[str]):
 
 @solution_timer(2026, 4, 2)
 def part_two(input_data: list[str]):
-    answer = ""
-
-    if not answer:  # ty: ignore[redundant-condition]
-        raise SolutionNotFoundException(2026, 4, 2)
-
-    return answer
+    return min_period("".join(input_data))
 
 
 if __name__ == "__main__":
