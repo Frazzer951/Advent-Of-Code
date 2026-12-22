@@ -1,3 +1,5 @@
+import re
+
 from adventofcode.util.helpers import solution_timer
 from adventofcode.util.input_helpers import get_input_for_day
 
@@ -15,6 +17,13 @@ def numReplacements(replacements, molecule):
                 for newMolecule in replacements[molecule[i : i + j + 1]]:
                     newMolecules.append(replace(molecule, i, i + j + 1, newMolecule))
     return len(set(newMolecules))
+
+
+def moleculeSize(molecule):
+    # Rn and Ar come free with a replacement, and each Y brings one extra atom,
+    # so every replacement after the first grows this size by exactly one
+    atoms = re.findall(r"[A-Z][a-z]?", molecule)
+    return len(atoms) - atoms.count("Rn") - atoms.count("Ar") - 2 * atoms.count("Y")
 
 
 @solution_timer(2015, 19, 1)
@@ -42,17 +51,7 @@ def part_two(input_data: list[str]):
             replacements[replace[0]] = [replace[1]]
         else:
             replacements[replace[0]].append(replace[1])
-    molecule = molecule.replace("Rn", "(")
-    molecule = molecule.replace("Ar", ")")
-    molecule = molecule.replace("Y", ",")
-    for key in replacements:
-        molecule = molecule.replace(key, "X")
-    count = len(molecule)
-    Rn = molecule.count("(")
-    Ar = molecule.count(")")
-    RnAr = Rn + Ar
-    Y = molecule.count(",")
-    return count - RnAr - 2 * Y - 1
+    return moleculeSize(molecule) - moleculeSize(replacements["e"][0]) + 1
 
 
 if __name__ == "__main__":
