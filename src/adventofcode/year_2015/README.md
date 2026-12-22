@@ -1,5 +1,5 @@
 # 2015
-Solutions for 25 days in 2015 with a total of 34 stars collected
+Solutions for 25 days in 2015 with a total of 37 stars collected
 
 | day   | part one | part two |
 | :---: | :------: | :------: |
@@ -13,7 +13,7 @@ Solutions for 25 days in 2015 with a total of 34 stars collected
 | 08 | ⭐️ | ⭐️ |
 | 09 | ⭐️ | ⭐️ |
 | 10 | ❔ | ❔ |
-| 11 | ❌ | ❔ |
+| 11 | ⭐️ | ❔ |
 | 12 | ⭐️ | ⭐️ |
 | 13 | ⭐️ | ❔ |
 | 14 | ⭐️ | ⭐️ |
@@ -21,8 +21,8 @@ Solutions for 25 days in 2015 with a total of 34 stars collected
 | 16 | ❔ | ❔ |
 | 17 | ⭐️ | ⭐️ |
 | 18 | ⭐️ | ⭐️ |
-| 19 | ⭐️ | ❌ |
-| 20 | ❌ | ❔ |
+| 19 | ⭐️ | ⭐️ |
+| 20 | ⭐️ | ❔ |
 | 21 | ⭐️ | ❔ |
 | 22 | ⭐️ | ❔ |
 | 23 | ⭐️ | ❔ |
