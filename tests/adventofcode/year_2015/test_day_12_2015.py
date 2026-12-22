@@ -14,6 +14,7 @@ from adventofcode.year_2015.day_12_2015 import part_one, part_two
         ('[-1, {"a": 1}]', 0),
         ("[]", 0),
         ("[]", 0),
+        ("{}", 0),
     ],
 )
 def test_part_one(line, expected):

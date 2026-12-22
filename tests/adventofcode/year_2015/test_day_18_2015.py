@@ -1,3 +1,5 @@
+import pytest
+
 from adventofcode.year_2015.day_18_2015 import iterateBoard, iterateBoard2
 
 
@@ -47,3 +49,30 @@ def test_part_two():
         ["#", "#", ".", ".", ".", "#"],
     ]
     assert count == 17
+
+
+@pytest.mark.parametrize(
+    ["steps", "expected"],
+    [
+        (1, ["..##..", "..##.#", "...##.", "......", "#.....", "#.##.."]),
+        (2, ["..###.", "......", "..###.", "......", ".#....", ".#...."]),
+        (3, ["...#..", "......", "...#..", "..##..", "......", "......"]),
+    ],
+)
+def test_iterateBoard_steps(steps, expected):
+    board = [list(row) for row in [".#.#.#", "...##.", "#....#", "..#...", "#.#..#", "####.."]]
+    assert expected == ["".join(row) for row in iterateBoard(board, steps)]
+
+
+@pytest.mark.parametrize(
+    ["steps", "expected"],
+    [
+        (1, ["#.##.#", "####.#", "...##.", "......", "#...#.", "#.####"]),
+        (2, ["#..#.#", "#....#", ".#.##.", "...##.", ".#..##", "##.###"]),
+        (3, ["#...##", "####.#", "..##.#", "......", "##....", "####.#"]),
+        (4, ["#.####", "#....#", "...#..", ".##...", "#.....", "#.#..#"]),
+    ],
+)
+def test_iterateBoard2_steps(steps, expected):
+    board = [list(row) for row in ["##.#.#", "...##.", "#....#", "..#...", "#.#..#", "####.#"]]
+    assert expected == ["".join(row) for row in iterateBoard2(board, steps)]

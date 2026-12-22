@@ -1,6 +1,6 @@
 import pytest
 
-from adventofcode.year_2015.day_08_2015 import size_encoded, size_in_memory
+from adventofcode.year_2015.day_08_2015 import part_one, part_two, size_encoded, size_in_memory
 
 
 @pytest.mark.parametrize(
@@ -17,3 +17,11 @@ def test_size_in_memory(line, expected):
 )
 def test_size_encoded(line, expected):
     assert expected == size_encoded(line)
+
+
+def test_part_one():
+    assert part_one([r'""', r'"abc"', r'"aaa\"aaa"', r'"\x27"']) == 12
+
+
+def test_part_two():
+    assert part_two([r'""', r'"abc"', r'"aaa\"aaa"', r'"\x27"']) == 19

@@ -21,3 +21,11 @@ def test_part_one(line, expected):
 )
 def test_part_two(line, expected):
     assert expected == part_two([line])
+
+
+@pytest.mark.parametrize(
+    ["line", "expected"],
+    [("toggle 0,0 through 999,0", 999000), ("turn off 499,499 through 500,500", 999996)],
+)
+def test_part_one_from_all_on(line, expected):
+    assert expected == part_one(["turn on 0,0 through 999,999", line])
